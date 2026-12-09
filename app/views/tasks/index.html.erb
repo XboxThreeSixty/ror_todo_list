@@ -12,3 +12,23 @@
 </nav>
 <h1>Tasks#index</h1>
 <p>You can find me in /app/views/tasks/index.html.erb</p>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Task</th>
+      <th scope="col">Description</th>
+      <th scope="col">Completed</th>
+    </tr>
+  </thead>
+  <tbody>
+  <% @tasks.each_with_index do |t, index| %>
+    <tr>
+      <th scope="row"><%= index + 1 %></th>
+      <td><%= t.title %></td>
+      <td><%= t.description %></td>
+      <td><%= t.completed %></td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
