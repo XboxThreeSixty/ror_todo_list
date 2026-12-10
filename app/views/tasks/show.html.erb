@@ -1,0 +1,29 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <a class="navbar-brand" href="#">TO-DO List</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+    <div class="navbar-nav">
+      <%= link_to "Home", "../pages/home", class: "nav-item nav-link" %>
+      <%= link_to "Index", "../tasks/index", class: "nav-item nav-link" %>
+    </div>
+  </div>
+</nav>
+<div class="card" style="max-width: 36rem;">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h1 class="h4 mb-0"><%= @task.title %></h1>
+    <span class="badge text-bg-warning">Incomplete</span>
+  </div>
+  <div class="card-body">
+    <h2 class="h6 text-body-secondary">Description</h2>
+    <p class="card-text"><%= @task.description %></p>
+  </div>
+  <div class="card-footer d-flex justify-content-between align-items-center">
+    <a href="../tasks/index" class="btn btn-outline-secondary btn-sm">Back to Tasks</a>
+    <small class="text-body-secondary text-end">
+      Created: December 8, 2026 at 10:15 PM<br>
+      Updated: December 10, 2026 at 6:30 AM
+    </small>
+  </div>
+</div>

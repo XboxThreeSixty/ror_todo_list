@@ -5,7 +5,7 @@
   </button>
   <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
     <div class="navbar-nav">
-      <%= link_to "Home", "../pages/home", class: "nav-item nav-link active" %>
+      <%= link_to "Home", "../pages/home", class: "nav-item nav-link" %>
       <%= link_to "Index", "../tasks/index", class: "nav-item nav-link active" %>
     </div>
   </div>
@@ -25,9 +25,9 @@
   <% @tasks.each_with_index do |t, index| %>
     <tr>
       <th scope="row"><%= index + 1 %></th>
-      <td><%= t.title %></td>
+      <td><%= link_to t.title, task_path(id: t.id) %></td>
       <td><%= t.description %></td>
-      <td><%= t.completed %></td>
+      <td><%= t.completed ? "Completed" : "Incomplete" %></td>
     </tr>
   <% end %>
   </tbody>
