@@ -5,4 +5,8 @@ class TasksController < ApplicationController
     def show
         @task = Task.find(params[:id])
     end
+    def search
+        @tasks = Task.where("title LIKE ? OR description LIKE ?", "%#{params[:query]}%", "%#{params[:query]}%")
+        render "index"
+    end
 end
