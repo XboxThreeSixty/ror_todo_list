@@ -9,4 +9,11 @@ class TasksController < ApplicationController
         @tasks = Task.where("title LIKE ? OR description LIKE ?", "%#{params[:query]}%", "%#{params[:query]}%")
         render "index"
     end
+    def new 
+        @task = Task.new
+    end
+    def create
+        Task.create(title: params[:task][:title], description: params[:task][:description])
+        redirect_to tasks_path
+    end
 end
